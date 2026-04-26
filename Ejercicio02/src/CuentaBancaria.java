@@ -63,5 +63,13 @@ abstract class CuentaBancaria {
 
     public abstract double calcularInteresMensual();
 
+//Mostrar datos
 
+
+    public void mostrarReporte(){
+        System.out.println("Número de cuenta: " + getNumeroCuenta());
+        System.out.println("Titular: " + getTitular());
+        System.out.println("Saldo actual: " + getSaldo());
+        System.out.println("Interés mensual: " + calcularInteresMensual());
+    }
 }

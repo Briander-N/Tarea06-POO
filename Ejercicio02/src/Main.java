@@ -33,4 +33,20 @@ void main() {
 
     double total = interesAhorro + interesCorriente + interesInversion;
     System.out.println("Total intereses banco: " + total);
+//MOSTRAR REPORTES
+    ahorro.mostrarReporte();
+    System.out.println("------------------");
+
+    corriente.mostrarReporte();
+    System.out.println("------------------");
+
+    inversion.mostrarReporte();
+    System.out.println("------------------");
+
+    double totalIntereses =
+            ahorro.calcularInteresMensual()
+                    + corriente.calcularInteresMensual()
+                    + inversion.calcularInteresMensual();
+
+    System.out.println("Total de intereses del banco: " + totalIntereses);
 }
