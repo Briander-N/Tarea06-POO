@@ -17,27 +17,51 @@ abstract class CuentaBancaria {
     método abstracto calcularInteresMensual()
     */
 
-    double depositar(double nuevoIngreso){
+    public void depositar(double nuevoIngreso){
         if(nuevoIngreso > 0){
-            saldo = saldo + nuevoIngreso;
-            return saldo;
+            saldo += nuevoIngreso;
+            System.out.println("Depósito realizado con éxito.");
         } else {
-            System.out.println("EL DEPOSITO NO PUEDE SER NEGATIVO!");
-            return saldo;
+            System.out.println("El depósito no puede ser negativo.");
         }
     }
 
-    double retirar(double valorRetirar){
+    public void retirar(double valorRetirar){
+        if(valorRetirar <= 0){
+            System.out.println("Monto inválido.");
+            return;
+        }
         double valorConRetiro = saldo - valorRetirar;
         if(valorConRetiro < 0){
-            System.out.println("Retiro invalido!");
-            return saldo;
-        }else{
-            System.out.println("Dinero retirado exitosamente!");
+            System.out.println("Retiro inválido.");
+        } else {
             saldo = valorConRetiro;
-            return saldo;
+            System.out.println("Dinero retirado exitosamente.");
         }
     }
 
-    
+    public int getNumeroCuenta() {
+        return numeroCuenta;
+    }
+
+    public String getTitular() {
+        return titular;
+    }
+
+    public double getSaldo() {
+        return saldo;
+    }
+
+
+//Las hijas pueden modificarlo pero no desde afuera
+
+    protected void setSaldo(double saldo) {
+        this.saldo = saldo;
+    }
+
+
+
+    public abstract double calcularInteresMensual();
+
+
 }
